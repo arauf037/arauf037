@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "phone": "next build && next start -H 0.0.0.0 -p 3000",
     "photos": "node scripts/optimize-photos.mjs",
     "icons": "node scripts/make-icons.mjs",
     "film": "node --disable-warning=ExperimentalWarning scripts/make-film.mjs"

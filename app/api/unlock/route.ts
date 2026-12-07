@@ -28,7 +28,8 @@ export async function POST(req: NextRequest) {
   res.cookies.set(COOKIE_NAME, await createToken(secret), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // HTTPS when deployed; plain http only for testing on your own Wi-Fi (npm run phone)
+    secure: (req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "")) === "https",
     path: "/",
     maxAge: SESSION_SECONDS,
   });
