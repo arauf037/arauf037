@@ -6,10 +6,10 @@ export type Message = {
   urdu: string;
 };
 
-// ✏️ Keep each Urdu message to 1–2 lines.
+// Keep each Urdu message to 1–2 lines.
 export const messages: Message[] = [
-  { id: "quality", label: "Something I appreciate", urdu: "یہاں ان کی کوئی ایسی خوبی لکھیں جو آپ کو سب سے زیادہ پسند ہے۔" },
-  { id: "family", label: "What you do for our family", urdu: "گھر اور بچوں کے لیے وہ جو کچھ خاموشی سے کرتی ہیں، اس کا ذکر یہاں کریں۔" },
-  { id: "moment", label: "A moment I remember", urdu: "کوئی چھوٹا سا لمحہ جو آج بھی آپ کو یاد ہے۔" },
-  { id: "know", label: "Just so you know", urdu: "یہاں وہ بات لکھیں جو آپ اکثر کہنا چاہتے ہیں مگر کہہ نہیں پاتے۔" },
+  { id: "quality", label: "Something I appreciate", urdu: "تمہاری موجودگی سے ہی مجھے سکون کا احساس ہوتا ہے۔ تم ہو تو سب ٹھیک لگتا ہے۔" },
+  { id: "family", label: "What you do for our family", urdu: "گھر اور بچوں کا تم جس طرح بے حد خیال رکھتی ہو، وہ میں ہر روز دیکھتا ہوں، چاہے کہہ نہ پاؤں۔" },
+  { id: "thanks", label: "A simple thank-you", urdu: "میری ہر بات کو تم اہمیت دیتی ہو اور اسے پورا کرتی ہو۔ یہ بھروسہ میرے لیے بہت بڑی بات ہے۔ شکریہ۔" },
+  { id: "know", label: "Just so you know", urdu: "شاید میں اکثر کہتا نہیں، لیکن تم میرے لیے بہت خاص ہو۔ آٹھ سال بعد بھی، اور ہمیشہ۔" },
 ];
