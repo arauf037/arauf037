@@ -1,2 +1,9 @@
 node_modules/
-android/
+.next/
+next-env.d.ts
+.env
+.env*.local
+.vercel/
+# Un-resized originals never get committed. Resized copies go in private/photos (keep the repo PRIVATE).
+private/originals/
+.DS_Store
