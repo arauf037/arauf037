@@ -2,7 +2,9 @@
 export const letter = {
   openLabel: "A letter, for you",
   openHint: "Tap to open",
-  /** first line, shown a little larger */
+  /** who it's for, the very first line */
+  to: "رابعہ،",
+  /** shown a little larger */
   greeting: "میری طرف سے تمہارے لیے ❤️",
   paragraphs: [
     "شادی کی سالگرہ مبارک!",

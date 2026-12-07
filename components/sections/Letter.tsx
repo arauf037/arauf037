@@ -43,6 +43,11 @@ export default function Letter() {
                 <Sprig className="absolute left-2 top-2 size-11 opacity-80" color="#C9A274" />
                 <Sprig className="absolute bottom-2 left-2 size-11 -scale-y-100 opacity-80" color="#C9A274" />
                 <p dir="ltr" lang="en" className="relative text-right text-[11px] uppercase tracking-[0.22em] text-goldink">{letter.date}</p>
+                {letter.to && (
+                  <Reveal y={10} className="relative mt-4">
+                    <p className="urdu text-[1.7rem] text-burgundy sm:text-[1.9rem]">{letter.to}</p>
+                  </Reveal>
+                )}
                 {letter.greeting && (
                   <Reveal y={10} className="relative mt-4">
                     <p className="urdu text-[1.4rem] text-plum sm:text-[1.6rem]">{letter.greeting}</p>
