@@ -30,7 +30,7 @@ export default function Experience() {
         transition={{ duration: 0.9, delay: opened ? 0.25 : 0 }}
         aria-hidden={!opened}
         inert={!opened}
-        className="pb-28"
+        className=""
       >
         <Timeline />
         <Letter />

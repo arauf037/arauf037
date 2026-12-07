@@ -34,7 +34,7 @@ export default function Lightbox({ photos, index, onClose }: { photos: PhotoItem
   return (
     <motion.div
       role="dialog" aria-modal="true" aria-label="Photo viewer"
-      className="fixed inset-0 z-50 flex flex-col bg-[#1d1b19]/95 text-ivory backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col bg-burgundy/[0.97] text-ivory backdrop-blur-sm"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
     >
       <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">

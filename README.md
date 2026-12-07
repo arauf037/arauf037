@@ -1,7 +1,7 @@
 # Our Little World
 
 A private, mobile-first anniversary gift. Next.js · React · TypeScript · Tailwind · Framer Motion · installable PWA.
-**Design:** "Warm Editorial Romance": ivory paper, charcoal type, muted rose, Cormorant Garamond + Inter, Noto Nastaliq Urdu.
+**Design:** "Warm Editorial Romance". Palette (locked, defined once in `app/globals.css`): Deep Burgundy `#4A1F32`, Wine Plum `#793D55`, Dusty Rose `#C9879B`, Champagne Gold `#D9B68C`, Warm Ivory `#FFF5F0`. Burgundy is used selectively (welcome/unlock, the letter band, the closing); ivory carries everything else so photographs stay prominent. Type: Cormorant Garamond + Inter, Noto Nastaliq Urdu. The gold crescent moon and the rose suitcase/airplane are inline SVGs in `components/ui/Illustrations.tsx`.
 
 English is used for navigation/headings; Urdu (RTL) for the personal words. **All personal content lives in `/content`. You never need to touch a component.**
 

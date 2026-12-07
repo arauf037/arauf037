@@ -8,7 +8,7 @@ const RATIO: Record<Ratio, string> = {
   "4/5": "aspect-[4/5]", "3/4": "aspect-[3/4]", "1/1": "aspect-square",
   "4/3": "aspect-[4/3]", "16/10": "aspect-[16/10]", "2/3": "aspect-[2/3]",
 };
-const TINT = ["bg-champagne/60", "bg-mauve/25", "bg-rose/20", "bg-champagne/90"];
+const TINT = ["bg-gold/30", "bg-rose/20", "bg-plum/10", "bg-gold/45"];
 
 export const mediaUrl = (src: string) => `/api/media/${src.split("/").map(encodeURIComponent).join("/")}`;
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -37,10 +37,10 @@ export default function Photo({ photo, className = "", fill, fit = "cover", prio
     <div role="img" aria-label={photo.alt} className={`${box} overflow-hidden ${className}`}>
       {state !== "ok" && (
         <div className={`absolute inset-0 flex flex-col items-center justify-center gap-2 ${TINT[hash(photo.src) % TINT.length]}`}>
-          <div className="absolute inset-3 rounded-[inherit] border border-dashed border-stone/30" />
-          <ImageIcon aria-hidden className="size-6 text-stone/70" strokeWidth={1.25} />
+          <div className="absolute inset-3 rounded-[inherit] border border-dashed border-plum/25" />
+          <ImageIcon aria-hidden className="size-6 text-plum/60" strokeWidth={1.25} />
           {state === "missing" && (
-            <span className="px-3 text-center font-mono text-[10px] leading-tight tracking-wide text-stone-deep">{photo.src}</span>
+            <span className="px-3 text-center font-mono text-[10px] leading-tight tracking-wide text-plum">{photo.src}</span>
           )}
         </div>
       )}

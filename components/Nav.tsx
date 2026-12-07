@@ -36,17 +36,17 @@ export default function Nav({ visible }: { visible: boolean }) {
           className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))]"
           initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, delay: 0.5 }}
         >
-          <ul className="pointer-events-auto flex items-center gap-1 rounded-full border border-champagne bg-paper/85 p-1.5 shadow-soft backdrop-blur-md">
+          <ul className="pointer-events-auto flex items-center gap-1 rounded-full border border-gold/50 bg-paper/90 p-1.5 shadow-soft backdrop-blur-md">
             {ITEMS.map(({ id, label, Icon }) => {
               const on = active === id;
               return (
                 <li key={id}>
                   <button
                     type="button" onClick={() => go(id)} aria-label={label} aria-current={on ? "true" : undefined}
-                    className={`relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-medium transition-colors ${on ? "text-ivory" : "text-stone-deep"}`}
+                    className={`relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-medium transition-colors ${on ? "text-ivory" : "text-plum"}`}
                   >
-                    {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-charcoal" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
-                    <Icon aria-hidden className="relative size-[18px]" strokeWidth={1.6} />
+                    {on && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-burgundy" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                    <Icon aria-hidden className={`relative size-[18px] ${on ? "text-gold" : ""}`} strokeWidth={1.6} />
                     {on && <span className="relative">{label}</span>}
                   </button>
                 </li>
