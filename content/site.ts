@@ -4,6 +4,10 @@ import type { PhotoItem } from "./types";
 export const site = {
   title: "Our Little World",
 
+  /** ✏️ Used for "24 · 12 · 2018 ⚭ 24 · 12 · 2026 · Eight years · 2,922 days" */
+  weddingDate: "2018-12-24",
+  anniversaryDate: "2026-12-24",
+
   unlock: {
     eyebrow: "PRIVATE · JUST FOR YOU",
     heading: "Our Little World",
@@ -26,9 +30,10 @@ export const site = {
   },
 
   closing: {
+    eyebrow: "HAPPY 8TH ANNIVERSARY",
     text: "Here's to us, to our little family, and to all the memories still waiting to happen.",
     // ✏️ Replace with your own short Urdu line.
     urdu: "یہاں اپنی ایک چھوٹی سی آخری بات لکھیں۔",
-    signature: "With love",
+    signature: "With love, [your name]",
   },
 };

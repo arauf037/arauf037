@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
-import { Moon } from "@/components/ui/Illustrations";
+import { Moon, RingsDivider } from "@/components/ui/Ornaments";
 import { site } from "@/content/site";
 
 export default function UnlockForm() {
@@ -34,8 +34,9 @@ export default function UnlockForm() {
     >
       <Moon className="mx-auto mb-5 size-16" />
       <p className="eyebrow !text-gold">{u.eyebrow}</p>
-      <h1 className="display mt-3 text-[2.5rem]">Our <span className="italic text-rose">Little</span> World</h1>
-      <p className="mx-auto mt-3 max-w-xs text-[15px] text-ivory/80">{u.text}</p>
+      <h1 className="display mt-3 text-[2.5rem]">Our <span className="italic foil-text">Little</span> World</h1>
+      <div className="mt-4"><RingsDivider /></div>
+      <p className="mx-auto mt-4 max-w-xs text-[15px] text-ivory/80">{u.text}</p>
 
       <div className="relative mt-8">
         <label htmlFor="pw" className="sr-only">Secret word</label>
@@ -55,7 +56,7 @@ export default function UnlockForm() {
 
       <motion.button
         type="submit" whileTap={{ scale: 0.97 }} disabled={busy || !pw.trim()}
-        className="group mx-auto mt-2 flex min-h-12 items-center gap-3 rounded-full bg-ivory px-9 text-[15px] font-medium tracking-wide text-burgundy shadow-[var(--shadow-lift)] transition-colors hover:bg-gold disabled:opacity-40"
+        className="group mx-auto mt-2 flex min-h-12 items-center gap-3 rounded-full foil px-9 text-[15px] font-semibold tracking-wide text-burgundy shadow-[0_16px_32px_-14px_rgb(20_6_14/.85),inset_0_1px_0_rgb(255_255_255/.6)] disabled:opacity-50"
       >
         {busy ? "Opening…" : u.button}
         <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />

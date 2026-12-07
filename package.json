@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "photos": "node scripts/optimize-photos.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "film": "node --disable-warning=ExperimentalWarning scripts/make-film.mjs"
   },
   "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",

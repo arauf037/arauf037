@@ -2,7 +2,7 @@ import type { PhotoItem } from "./types";
 
 export type TimelineEntry = {
   id: string;
-  /** Year or full date, shown as the small label */
+  /** "2018 · December": the first part is set large in gold, the rest as a small label */
   date: string;
   title: string;
   /** Short personal description (English) */
@@ -18,7 +18,7 @@ export type TimelineEntry = {
 export const timeline: TimelineEntry[] = [
   {
     id: "begin",
-    date: "Year · Month",
+    date: "2018 · December",
     title: "Where it all began",
     text: "Write a few lines about how it started: the place, the day, what you remember feeling.",
     urdu: "یہاں ایک چھوٹی سی اردو سطر لکھیں۔",

@@ -34,7 +34,7 @@ export default function Lightbox({ photos, index, onClose }: { photos: PhotoItem
   return (
     <motion.div
       role="dialog" aria-modal="true" aria-label="Photo viewer"
-      className="fixed inset-0 z-50 flex flex-col bg-burgundy/[0.97] text-ivory backdrop-blur-sm"
+      className="night fixed inset-0 z-50 flex flex-col text-ivory"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
     >
       <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
@@ -61,7 +61,7 @@ export default function Lightbox({ photos, index, onClose }: { photos: PhotoItem
             }}
             className="w-[min(92vw,34rem)] max-h-full cursor-grab touch-pan-y active:cursor-grabbing"
           >
-            <Photo photo={{ ...p, ratio: p.ratio ?? "4/5" }} fit="contain" className="max-h-[68dvh] rounded-xl" />
+            <Photo photo={{ ...p, ratio: p.ratio ?? "4/5" }} fit="contain" className="max-h-[68dvh] rounded-md" />
           </motion.div>
         </AnimatePresence>
 
@@ -73,7 +73,7 @@ export default function Lightbox({ photos, index, onClose }: { photos: PhotoItem
         )}
       </div>
 
-      <p className="min-h-16 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 text-center text-[14px] text-ivory/80">{p.caption}</p>
+      <p className="min-h-16 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 text-center font-display text-[1.2rem] italic text-ivory/85">{p.caption}</p>
     </motion.div>
   );
 }

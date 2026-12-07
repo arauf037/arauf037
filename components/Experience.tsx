@@ -7,7 +7,8 @@ import Timeline from "./sections/Timeline";
 import Letter from "./sections/Letter";
 import Messages from "./sections/Messages";
 import Gallery from "./sections/Gallery";
-import Trip from "./sections/Trip";
+import Film from "./sections/Film";
+import Dua from "./sections/Dua";
 import Closing from "./sections/Closing";
 
 export default function Experience() {
@@ -36,7 +37,8 @@ export default function Experience() {
         <Letter />
         <Messages />
         <Gallery />
-        <Trip />
+        <Film />
+        <Dua />
         <Closing />
       </motion.main>
 

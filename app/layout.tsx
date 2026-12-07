@@ -7,6 +7,7 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-500.css";
+import "@fontsource/amiri/arabic-400.css";
 import "./globals.css";
 import RegisterSW from "@/components/RegisterSW";
 

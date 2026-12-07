@@ -7,3 +7,6 @@ next-env.d.ts
 # Un-resized originals never get committed. Resized copies go in private/photos (keep the repo PRIVATE).
 private/originals/
 .DS_Store
+# Rendered film (npm run film). Private.
+private/film/
+*.tsbuildinfo

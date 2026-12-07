@@ -1,9 +1,14 @@
 import UnlockForm from "./UnlockForm";
+import { GoldLattice, StarField } from "@/components/ui/Ornaments";
+
+const STARS = [{ top: "8%", left: "14%", size: 9 }, { top: "14%", left: "84%", size: 11, delay: "1s" }, { top: "26%", left: "8%", size: 6, o: 0.6, delay: "2s" }];
 
 export default function UnlockPage() {
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-burgundy px-5 py-10 text-ivory safe-top safe-bottom">
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-plum/45 blur-3xl" />
+    <main className="velvet relative flex min-h-dvh items-center justify-center overflow-hidden px-5 py-10 text-ivory safe-top safe-bottom">
+      <div aria-hidden className="sheen absolute inset-0" />
+      <GoldLattice opacity={0.085} />
+      <StarField stars={STARS} />
       <UnlockForm />
     </main>
   );

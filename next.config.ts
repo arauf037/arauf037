@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Make sure the private photo folder ships with the media route when deployed (e.g. Vercel).
   outputFileTracingIncludes: {
-    "/api/media/[...path]": ["./private/photos/**/*"],
+    "/api/media/[...path]": ["./private/photos/**/*", "./private/media/**/*"],
   },
   async headers() {
     return [

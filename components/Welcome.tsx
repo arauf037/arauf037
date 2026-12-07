@@ -2,94 +2,78 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Photo from "@/components/ui/Photo";
-import { Moon, Star } from "@/components/ui/Illustrations";
+import { GoldLattice, Moon, RingsIcon, Sprig, StarField } from "@/components/ui/Ornaments";
 import { site } from "@/content/site";
+import { dotDate, together } from "@/lib/dates";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-// A handful of stars, placed by hand around the moon. Few and small on purpose.
 const STARS = [
-  { top: "3.5%", left: "17%", s: 11, d: "0s" },
-  { top: "9%", left: "30%", s: 7, d: "1.6s" },
-  { top: "4%", right: "20%", s: 8, d: "3s" },
-  { top: "13%", right: "11%", s: 12, d: "0.8s" },
-  { top: "17%", left: "9%", s: 6, d: "2.4s" },
-] as const;
+  { top: "4%", left: "11%", size: 10 }, { top: "14%", left: "5%", size: 6, o: 0.7, delay: "1.6s" },
+  { top: "5.5%", left: "88%", size: 7, o: 0.8, delay: "3s" }, { top: "31%", left: "90%", size: 12, delay: "0.8s" },
+  { top: "40%", left: "6%", size: 8, o: 0.6, delay: "2.4s" },
+];
 
 export default function Welcome({ onOpen }: { onOpen: () => void }) {
   const h = site.hero;
+  const t = together(site.weddingDate, site.anniversaryDate);
   return (
     <motion.section
       aria-label="Welcome"
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-burgundy text-ivory"
+      className="velvet fixed inset-0 z-40 flex flex-col overflow-hidden text-ivory"
       exit={{ opacity: 0, y: -28 }}
       transition={{ duration: 0.8, ease }}
     >
-      {/* one soft plum glow, like light from the moon */}
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-plum/45 blur-3xl" />
-
-      {STARS.map((st, i) => (
-        <motion.span
-          key={i} aria-hidden className="pointer-events-none absolute"
-          style={{ top: st.top, left: "left" in st ? st.left : undefined, right: "right" in st ? st.right : undefined, width: st.s, height: st.s }}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.4, delay: 0.8 + i * 0.25 }}
-        >
-          <Star className="twinkle size-full" style={{ animationDelay: st.d }} />
-        </motion.span>
-      ))}
+      <div aria-hidden className="sheen absolute inset-0" />
+      <GoldLattice opacity={0.085} />
+      <motion.div aria-hidden initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, delay: 0.8 }}>
+        <StarField stars={STARS} />
+      </motion.div>
 
       <div className="shell relative flex min-h-0 flex-1 flex-col items-center safe-top text-center">
-        <motion.div
-          className="mt-1 h-[4.25rem] w-[4.25rem] sm:h-24 sm:w-24"
-          initial={{ opacity: 0, y: -8, rotate: -8 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1.4, ease }}
-        >
-          <Moon className="size-full" />
-        </motion.div>
-
-        <motion.p className="eyebrow mt-3 !text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.3 }}>
+        <motion.p className="eyebrow mt-4 !text-gold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }}>
           {h.eyebrow}
         </motion.p>
-
-        <motion.h1
-          className="display mt-2.5 text-[2.6rem] leading-[1.02] sm:text-6xl"
-          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.45, ease }}
-        >
-          Our <span className="italic text-rose">Little</span> World
+        <motion.h1 className="display mt-2.5 text-[2.75rem] leading-[1.02] sm:text-6xl"
+          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35, ease }}>
+          Our <em className="foil-text">Little</em> World
         </motion.h1>
-
-        <motion.p
-          className="mt-2.5 max-w-xs text-[15px] text-ivory/80 text-pretty"
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.7 }}
-        >
+        <motion.p className="mt-2.5 max-w-[18rem] text-[15px] text-ivory/80 text-pretty"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.6 }}>
           {h.text}
         </motion.p>
 
-        {/* editorial arch crop: the photograph stays the hero */}
-        <motion.div
-          className="relative mt-5 flex min-h-[9rem] w-full flex-1 items-center justify-center"
-          initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.6, ease }}
-        >
-          <div className="relative h-full max-h-[26rem] w-[74%] max-w-[21rem]">
-            <Photo photo={h.photo} fill priority className="rounded-t-[999px] rounded-b-[1.75rem] shadow-[var(--shadow-lift)]" />
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute -inset-2.5 rounded-t-[999px] rounded-b-[2.1rem] border border-gold/70"
-              initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.6, delay: 1, ease }}
-            />
+        {/* the arch: photo, double gold frame, sprigs, and the moon rising behind its shoulder */}
+        <motion.div className="relative mt-12 flex min-h-[9rem] w-full flex-1 items-center justify-center"
+          initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.5, ease }}>
+          <div className="relative h-full max-h-[18rem] w-[60%] max-w-[15rem]">
+            <motion.div aria-hidden className="pointer-events-none absolute -inset-[11px] rounded-t-[999px] rounded-b-[30px] border border-gold/80"
+              initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, delay: 0.9, ease }} />
+            <div aria-hidden className="pointer-events-none absolute -inset-4 rounded-t-[999px] rounded-b-[34px] border border-gold/30" />
+            <Photo photo={h.photo} fill priority className="rounded-t-[999px] rounded-b-[22px] shadow-[var(--shadow-lift)]" />
+            <Sprig className="absolute -bottom-3 -left-9 size-[62px]" />
+            <Sprig className="absolute -bottom-3 -right-9 size-[62px] -scale-x-100" />
+            <motion.div className="absolute -right-12 -top-12 size-[6.5rem]"
+              initial={{ opacity: 0, y: 10, rotate: -10 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1.8, delay: 0.7, ease }}>
+              <Moon className="size-full" />
+            </motion.div>
           </div>
         </motion.div>
 
-        <motion.div
-          className="safe-bottom w-full pt-5 pb-2"
-          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.1, ease }}
-        >
-          <motion.button
-            type="button" onClick={onOpen} whileTap={{ scale: 0.97 }}
-            className="group mx-auto flex min-h-12 items-center gap-3 rounded-full bg-ivory px-8 text-[15px] font-medium tracking-wide text-burgundy shadow-[var(--shadow-lift)] transition-colors hover:bg-gold"
-          >
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}>
+          <p className="mt-7 flex items-center justify-center gap-2.5 text-[12px] tracking-[0.18em] text-gold">
+            <span>{dotDate(site.weddingDate)}</span><RingsIcon className="h-[17px] w-[30px]" /><span>{dotDate(site.anniversaryDate)}</span>
+          </p>
+          <p className="display mt-1.5 text-[1.3rem] italic text-ivory/90">
+            {t.yearsWord} years · {t.days.toLocaleString("en-US")} days
+          </p>
+        </motion.div>
+
+        <motion.div className="safe-bottom w-full pt-5 pb-2"
+          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.2, ease }}>
+          <motion.button type="button" onClick={onOpen} whileTap={{ scale: 0.97 }}
+            className="foil group mx-auto flex min-h-[52px] items-center gap-3 rounded-full px-8 text-[15px] font-semibold tracking-wide text-burgundy shadow-[0_16px_32px_-14px_rgb(20_6_14/.85),inset_0_1px_0_rgb(255_255_255/.6),inset_0_0_0_1px_rgb(255_245_240/.35)]">
             {h.cta}
-            <ArrowRight aria-hidden className="size-4 text-plum transition-transform group-hover:translate-x-1" strokeWidth={1.75} />
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
           </motion.button>
         </motion.div>
       </div>
