@@ -34,6 +34,6 @@ export const site = {
     text: "Here's to us, to our little family, and to all the memories still waiting to happen.",
     // ✏️ Replace with your own short Urdu line.
     urdu: "یہاں اپنی ایک چھوٹی سی آخری بات لکھیں۔",
-    signature: "With love, [your name]",
+    signature: "With love, Abdul Rauf Saeed",
   },
 };

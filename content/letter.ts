@@ -17,7 +17,6 @@ export const letter = {
     "شادی کی سالگرہ مبارک! ❤️",
   ],
   signatureLead: "ہمیشہ تمہارا،",
-  // ✏️ your name
-  signatureName: "[تمہارا نام]",
+  signatureName: "عبدالرؤف سعید",
   date: "24 December",
 };
