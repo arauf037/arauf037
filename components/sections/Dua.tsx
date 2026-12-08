@@ -17,25 +17,25 @@ export default function Dua() {
   const toggle = () => setAmeen((a) => { localStorage.setItem("olw-ameen", a ? "0" : "1"); return !a; });
 
   return (
-    <section id="dua" aria-labelledby="dua-title" className="linen relative overflow-hidden py-20 sm:py-24">
+    <section id="dua" aria-labelledby="dua-title" className="linen relative min-h-full overflow-hidden pt-20 pb-28">
       <FloralLattice opacity={0.12} />
       <div className="shell relative text-center">
         <SectionHeader id="dua-title" eyebrow={`Chapter VI · ${dua.eyebrow}`} title="One prayer," accent="for next year" />
 
         {/* a window onto the night sky over the Haram */}
-        <Reveal className="relative mx-auto h-[15rem] w-[16rem]">
+        <Reveal className="relative mx-auto h-[12rem] w-[13rem]">
           <div aria-hidden className="absolute -inset-2 rounded-t-[999px] rounded-b-[22px] border border-gold/85" />
           <div className="night absolute inset-0 overflow-hidden rounded-t-[999px] rounded-b-[16px] shadow-[0_24px_40px_-20px_rgb(46_18_32/.8)]">
             <div aria-hidden className="sheen absolute inset-0" />
             <GoldLattice opacity={0.1} fade="linear-gradient(#000, transparent 85%)" />
             <StarField stars={STARS} />
-            <Moon className="absolute left-1/2 top-6 size-12 -translate-x-1/2" shade="#2E1220" />
-            <div className="absolute inset-x-0 -bottom-0.5 flex justify-center"><Kaaba className="h-[8.75rem] w-[9.4rem]" /></div>
+            <Moon className="absolute left-1/2 top-5 size-10 -translate-x-1/2" shade="#2E1220" />
+            <div className="absolute inset-x-0 -bottom-0.5 flex justify-center"><Kaaba className="h-[7rem] w-[7.5rem]" /></div>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p lang="ar" dir="rtl" className="mt-7 font-arabic text-[1.75rem] leading-relaxed text-goldink">{dua.arabic}</p>
+          <p lang="ar" dir="rtl" className="mt-5 font-arabic text-[1.75rem] leading-relaxed text-goldink">{dua.arabic}</p>
           <p className="text-[10px] uppercase tracking-[0.24em] text-plum">{dua.arabicMeaning}</p>
         </Reveal>
         <Reveal delay={0.2}>

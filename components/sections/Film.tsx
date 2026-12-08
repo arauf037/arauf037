@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { useBackToClose } from "@/lib/useBackToClose";
 import { Play } from "lucide-react";
 import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
@@ -14,9 +16,10 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).
 export default function Film() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  useBackToClose(open, close);
   const cover = film.photos[0];
   return (
-    <section id="film" aria-labelledby="film-title" className="velvet relative overflow-hidden py-20 sm:py-24">
+    <section id="film" aria-labelledby="film-title" className="velvet relative flex min-h-full flex-col justify-center overflow-hidden pt-20 pb-28">
       <div aria-hidden className="sheen absolute inset-0" />
       <GoldLattice opacity={0.075} />
       <div className="shell relative">
@@ -41,7 +44,7 @@ export default function Film() {
           </motion.button>
         </Reveal>
       </div>
-      <AnimatePresence>{open && <FilmPlayer onClose={close} />}</AnimatePresence>
+      {createPortal(<AnimatePresence>{open && <FilmPlayer onClose={close} />}</AnimatePresence>, document.body)}
     </section>
   );
 }

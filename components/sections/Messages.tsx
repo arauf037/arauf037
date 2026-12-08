@@ -12,7 +12,7 @@ function Card({ m, i }: { m: Message; i: number }) {
     <Reveal delay={(i % 2) * 0.08} className={i % 2 ? "sm:mt-8" : ""}>
       <motion.button
         type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} whileTap={{ scale: 0.985 }}
-        className={`paper flex min-h-[8.5rem] w-full flex-col rounded-2xl border px-5 py-4 text-start transition-[border-color,box-shadow] duration-500 ${open ? "border-rose shadow-[0_14px_28px_-16px_rgb(74_31_50/.5),inset_0_0_0_5px_var(--color-paper),inset_0_0_0_6px_rgb(201_135_155/.45)]" : "border-gold/65 shadow-[0_2px_6px_-2px_rgb(74_31_50/.12),inset_0_0_0_5px_var(--color-paper),inset_0_0_0_6px_rgb(217_182_140/.3)]"}`}
+        className={`paper flex min-h-[6.5rem] w-full flex-col rounded-2xl border px-5 py-4 text-start transition-[border-color,box-shadow] duration-500 ${open ? "border-rose shadow-[0_14px_28px_-16px_rgb(74_31_50/.5),inset_0_0_0_5px_var(--color-paper),inset_0_0_0_6px_rgb(201_135_155/.45)]" : "border-gold/65 shadow-[0_2px_6px_-2px_rgb(74_31_50/.12),inset_0_0_0_5px_var(--color-paper),inset_0_0_0_6px_rgb(217_182_140/.3)]"}`}
       >
         <span className="flex w-full items-center justify-between">
           <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-plum">{m.label}</span>
@@ -28,7 +28,7 @@ function Card({ m, i }: { m: Message; i: number }) {
             </motion.span>
           ) : (
             <motion.span
-              key="hint" className="mt-auto flex items-center gap-2 pt-6 text-[13px] text-plum"
+              key="hint" className="mt-auto flex items-center gap-2 pt-4 text-[13px] text-plum"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
             >
               <span className="foil grid size-[26px] place-items-center rounded-full shadow-[0_2px_5px_rgb(74_31_50/.3),inset_0_1px_0_rgb(255_255_255/.6)]"><RingsIcon className="h-[9px] w-[15px]" color="#4A1F32" stroke={2.2} gem={false} /></span>
@@ -43,10 +43,10 @@ function Card({ m, i }: { m: Message; i: number }) {
 
 export default function Messages() {
   return (
-    <section id="words" aria-labelledby="words-title" className="linen relative overflow-hidden py-20 sm:py-24">
+    <section id="words" aria-labelledby="words-title" className="linen relative min-h-full overflow-hidden pt-20 pb-28">
       <FloralLattice />
       <div className="shell shell-wide relative">
-        <SectionHeader id="words-title" eyebrow="Chapter III · Little things" title="Things I don't" accent="always say" text="Open them whenever you like. There's no order." />
+        <SectionHeader id="words-title" eyebrow="Chapter III · Little things" title="Things I don't" accent="always say" />
         <div className="mx-auto grid max-w-xl gap-3 sm:max-w-3xl sm:grid-cols-2">
           {messages.map((m, i) => <Card key={m.id} m={m} i={i} />)}
         </div>

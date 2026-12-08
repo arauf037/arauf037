@@ -11,7 +11,7 @@ const STARS = [
 export default function Closing() {
   const c = site.closing;
   return (
-    <section id="closing" aria-label="Closing" className="night relative overflow-hidden px-5 pb-40 pt-24 text-ivory sm:pt-32">
+    <section id="closing" aria-label="Closing" className="night relative flex min-h-full flex-col justify-center overflow-hidden px-5 pb-32 pt-24 text-ivory">
       <div aria-hidden className="sheen absolute inset-0" />
       <GoldLattice opacity={0.07} fade="linear-gradient(#000, rgb(0 0 0 / .3) 50%, transparent 80%)" />
       <StarField stars={STARS} />

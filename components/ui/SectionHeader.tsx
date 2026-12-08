@@ -6,9 +6,9 @@ export default function SectionHeader({
 }: { eyebrow: string; title: string; accent?: string; text?: string; id?: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <Reveal className="relative mb-10 text-center">
+    <Reveal className="relative mb-7 text-center">
       <p className={`eyebrow ${dark ? "!text-gold" : ""}`}>{eyebrow}</p>
-      <h2 id={id} className={`display mt-3 text-[2.1rem] sm:text-[2.6rem] text-balance ${dark ? "text-ivory" : ""}`}>
+      <h2 id={id} className={`display mt-2 text-[2.1rem] sm:text-[2.6rem] text-balance ${dark ? "text-ivory" : ""}`}>
         {title}
         {accent && <><br /><em className={dark ? "foil-text" : "text-plum"}>{accent}</em></>}
       </h2>

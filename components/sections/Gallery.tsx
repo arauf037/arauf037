@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { useBackToClose } from "@/lib/useBackToClose";
 import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -14,9 +16,10 @@ const TILT = ["-rotate-[1.8deg]", "rotate-[1.4deg]", "rotate-[1deg]", "-rotate-[
 export default function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
+  useBackToClose(open !== null, close);
   const [lead, ...rest] = gallery;
   return (
-    <section id="family" aria-labelledby="family-title" className="blush relative overflow-hidden py-20 sm:py-24">
+    <section id="family" aria-labelledby="family-title" className="blush relative min-h-full overflow-hidden pt-20 pb-28">
       <FloralLattice opacity={0.15} />
       <div className="shell shell-wide relative">
         <SectionHeader id="family-title" eyebrow="Chapter IV · Family moments" title="The best part of" accent="our little world" text="Tap any photo to see it bigger, then swipe." />
@@ -48,7 +51,7 @@ export default function Gallery() {
           ))}
         </div>
       </div>
-      <AnimatePresence>{open !== null && <Lightbox photos={gallery} index={open} onClose={close} />}</AnimatePresence>
+      {createPortal(<AnimatePresence>{open !== null && <Lightbox photos={gallery} index={open} onClose={close} />}</AnimatePresence>, document.body)}
     </section>
   );
 }

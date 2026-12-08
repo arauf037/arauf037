@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function Letter() {
   const [open, setOpen] = useState(false);
   return (
-    <section id="letter" aria-labelledby="letter-title" className="velvet relative overflow-hidden py-20 sm:py-24">
+    <section id="letter" aria-labelledby="letter-title" className="velvet relative min-h-full overflow-hidden pt-20 pb-28">
       <div aria-hidden className="sheen absolute inset-0" />
       <GoldLattice opacity={0.075} fade="linear-gradient(#000, rgb(0 0 0 / .4) 40%, transparent 75%)" />
       <div className="shell relative">
