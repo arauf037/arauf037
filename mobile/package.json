@@ -1,0 +1,10 @@
+{
+  "name": "our-little-world-android",
+  "private": true,
+  "description": "Android app shell: opens the private site full-screen. Build with GitHub Actions (.github/workflows/android.yml).",
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  }
+}

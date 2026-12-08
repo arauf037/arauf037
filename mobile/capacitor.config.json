@@ -1,0 +1,16 @@
+{
+  "appId": "com.ourlittleworld.app",
+  "appName": "Our Little World",
+  "webDir": "www",
+  "server": {
+    "url": "https://olw-private.vercel.app",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#4A1F32",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  }
+}

@@ -6,3 +6,5 @@ node_modules
 private/originals
 private/film
 *.tsbuildinfo
+mobile
+.github
