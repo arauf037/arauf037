@@ -35,7 +35,7 @@ export default function Welcome({ onOpen }: { onOpen: () => void }) {
         </motion.p>
         <motion.h1 className="display mt-2.5 text-[2.75rem] leading-[1.02] sm:text-6xl"
           initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35, ease }}>
-          Our <em className="foil-text">Little</em> World
+          Happy <em className="foil-text">Anniversary</em>
         </motion.h1>
         <motion.p className="mt-2.5 max-w-[18rem] text-[15px] text-ivory/80 text-pretty"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.6 }}>

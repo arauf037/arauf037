@@ -10,7 +10,7 @@ export const site = {
 
   unlock: {
     eyebrow: "PRIVATE · JUST FOR YOU",
-    heading: "Our Little World",
+    heading: "Happy Anniversary",
     text: "Type our secret word to open your surprise.",
     // Shown under the field as a gentle clue. Leave "" to hide.
     hint: "Hint: something only we would know.",
@@ -18,9 +18,9 @@ export const site = {
   },
 
   hero: {
-    eyebrow: "A LITTLE SOMETHING FOR YOU",
-    heading: "Our Little World",
-    text: "Some memories, a few words, and everything that makes this journey ours.",
+    eyebrow: "EIGHT YEARS OF US",
+    heading: "Happy Anniversary",
+    text: "A little world I made just for you. Some memories, a few words, and a prayer for the years ahead.",
     cta: "Open your surprise",
     photo: {
       src: "hero.jpg",
@@ -32,8 +32,7 @@ export const site = {
   closing: {
     eyebrow: "HAPPY 8TH ANNIVERSARY",
     text: "Here's to us, to our little family, and to all the memories still waiting to happen.",
-    // ✏️ Replace with your own short Urdu line.
-    urdu: "یہاں اپنی ایک چھوٹی سی آخری بات لکھیں۔",
+    urdu: "یہ آٹھ سال تمہارے ساتھ گزرے، اور باقی ساری زندگی بھی تمہارے ساتھ ہی گزارنی ہے۔",
     signature: "With love, Abdul Rauf Saeed",
   },
 };

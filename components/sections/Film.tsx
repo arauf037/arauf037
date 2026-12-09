@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useBackToClose } from "@/lib/useBackToClose";
+import { usePendingStep } from "@/lib/steps";
 import { Play } from "lucide-react";
 import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
@@ -15,6 +16,9 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).
 
 export default function Film() {
   const [open, setOpen] = useState(false);
+  const [watched, setWatched] = useState(false);
+  const play = () => { setOpen(true); setWatched(true); };
+  usePendingStep(watched ? null : { label: "Play our film", run: play });
   const close = useCallback(() => setOpen(false), []);
   useBackToClose(open, close);
   const cover = film.photos[0];
@@ -26,7 +30,7 @@ export default function Film() {
         <SectionHeader id="film-title" tone="dark" eyebrow="Chapter V · Our film" title="A little film," accent="just for you" text="Turn the sound up. A few minutes of us, with our song." />
 
         <Reveal>
-          <motion.button type="button" onClick={() => setOpen(true)} whileTap={{ scale: 0.985 }} aria-label={`Play our film, ${mmss(filmLength())}`}
+          <motion.button type="button" onClick={play} whileTap={{ scale: 0.985 }} aria-label={`Play our film, ${mmss(filmLength())}`}
             className="group relative mx-auto block w-full max-w-sm overflow-hidden rounded-[1.25rem] border border-gold/70 text-start shadow-[var(--shadow-lift)]">
             <div className="relative">
               {cover && <Photo photo={{ ...cover, ratio: "4/5" }} />}

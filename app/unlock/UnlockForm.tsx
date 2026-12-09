@@ -34,7 +34,7 @@ export default function UnlockForm() {
     >
       <Moon className="mx-auto mb-5 size-16" />
       <p className="eyebrow !text-gold">{u.eyebrow}</p>
-      <h1 className="display mt-3 text-[2.5rem]">Our <span className="italic foil-text">Little</span> World</h1>
+      <h1 className="display mt-3 text-[2.5rem]">Happy <span className="italic foil-text">Anniversary</span></h1>
       <div className="mt-4"><RingsDivider /></div>
       <p className="mx-auto mt-4 max-w-xs text-[15px] text-ivory/80">{u.text}</p>
 

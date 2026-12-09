@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowRight, ChevronLeft, Clapperboard, Images, LayoutGrid, MailOpen, MessageCircleHeart, Milestone, MoonStar, RotateCcw, Sparkles, X } from "lucide-react";
 import Welcome from "./Welcome";
@@ -12,6 +12,7 @@ import Dua from "./sections/Dua";
 import Closing from "./sections/Closing";
 import { timeline } from "@/content/timeline";
 import { useBackToClose } from "@/lib/useBackToClose";
+import { StepContext, type Step } from "@/lib/steps";
 
 type Tone = "light" | "dark";
 type Screen = { key: string; chapter: number; tone: Tone; next: string; render: () => React.ReactNode };
@@ -87,6 +88,17 @@ export default function Experience() {
   };
 
   const s = screens[i];
+
+  // Each screen can say "open me first" (letter, cards, film, ameen). Next does that before moving on.
+  const [steps, setSteps] = useState<Record<string, Step | null>>({});
+  const goRef = useRef(go); goRef.current = go;
+  const iRef = useRef(i); iRef.current = i;
+  const ctxs = useRef<Record<string, { set: (st: Step | null) => void; advance: () => void }>>({});
+  const ctxFor = (key: string) => (ctxs.current[key] ??= {
+    set: (st) => setSteps((m) => (m[key] === st ? m : { ...m, [key]: st })),
+    advance: () => goRef.current(iRef.current + 1),
+  });
+  const step = steps[s.key] ?? null;
   const dark = s.tone === "dark";
   const last = i === screens.length - 1;
   const firstOf = (c: number) => screens.findIndex((x) => x.chapter === c);
@@ -118,7 +130,7 @@ export default function Experience() {
               onDragEnd={onDragEnd}
               className="absolute inset-0 overflow-y-auto overscroll-contain shadow-[-20px_0_40px_-20px_rgb(20_6_14/.6)]"
             >
-              {s.render()}
+              <StepContext.Provider value={ctxFor(s.key)}>{s.render()}</StepContext.Provider>
             </motion.div>
           </AnimatePresence>
 
@@ -142,12 +154,12 @@ export default function Experience() {
             <motion.button
               key={s.key} type="button" whileTap={{ scale: 0.97 }}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
-              onClick={() => go(last ? 0 : i + 1)}
+              onClick={() => (step ? step.run() : go(last ? 0 : i + 1))}
               className={`pointer-events-auto flex min-h-12 w-full max-w-sm items-center justify-between gap-3 rounded-full px-6 text-[15px] font-semibold shadow-[0_14px_30px_-14px_rgb(46_18_32/.8)] ${dark ? "foil text-burgundy" : "bg-[radial-gradient(120%_160%_at_30%_0%,#793D55,#4A1F32_70%)] text-ivory ring-1 ring-gold/50"}`}
             >
-              <span className="text-[12px] font-medium uppercase tracking-[0.18em] opacity-75">{last ? "" : "Next"}</span>
+              <span className="text-[12px] font-medium uppercase tracking-[0.18em] opacity-75">{step ? "First" : last ? "" : "Next"}</span>
               <span className="flex items-center gap-2">
-                {last ? <><RotateCcw aria-hidden className="size-4" /> From the beginning</> : <>{s.next} <ArrowRight aria-hidden className="size-4" /></>}
+                {step ? <>{step.label} <ArrowRight aria-hidden className="size-4" /></> : last ? <><RotateCcw aria-hidden className="size-4" /> From the beginning</> : <>{s.next} <ArrowRight aria-hidden className="size-4" /></>}
               </span>
             </motion.button>
           </footer>

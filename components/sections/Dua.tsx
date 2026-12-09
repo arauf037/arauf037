@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import Reveal from "@/components/ui/Reveal";
 import { FloralLattice, GoldLattice, Kaaba, Moon, StarField } from "@/components/ui/Ornaments";
 import { dua } from "@/content/dua";
+import { usePendingStep } from "@/lib/steps";
 
 const STARS = [
   { top: "22%", left: "18%", size: 8 }, { top: "36%", left: "10%", size: 5, o: 0.7, delay: "2s" },
@@ -15,6 +16,7 @@ export default function Dua() {
   const [ameen, setAmeen] = useState(false);
   useEffect(() => { setAmeen(localStorage.getItem("olw-ameen") === "1"); }, []);
   const toggle = () => setAmeen((a) => { localStorage.setItem("olw-ameen", a ? "0" : "1"); return !a; });
+  usePendingStep(ameen ? null : { label: "Say Ameen together", run: toggle });
 
   return (
     <section id="dua" aria-labelledby="dua-title" className="linen relative min-h-full overflow-hidden pt-20 pb-28">

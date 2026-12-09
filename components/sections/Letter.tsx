@@ -5,11 +5,13 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import Reveal from "@/components/ui/Reveal";
 import { GoldLattice, Sprig, WaxSeal } from "@/components/ui/Ornaments";
 import { letter } from "@/content/letter";
+import { usePendingStep } from "@/lib/steps";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Letter() {
   const [open, setOpen] = useState(false);
+  usePendingStep(open ? null : { label: "Open the letter", run: () => setOpen(true) });
   return (
     <section id="letter" aria-labelledby="letter-title" className="velvet relative min-h-full overflow-hidden pt-20 pb-28">
       <div aria-hidden className="sheen absolute inset-0" />
