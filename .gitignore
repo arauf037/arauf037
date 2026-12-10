@@ -10,3 +10,6 @@ private/originals/
 # Rendered film (npm run film). Private.
 private/film/
 *.tsbuildinfo
+# The song and photos are deployed straight to Vercel, never pushed to GitHub.
+private/media/*
+!private/media/.gitkeep

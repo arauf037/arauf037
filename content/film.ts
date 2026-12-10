@@ -16,8 +16,8 @@ export const film = {
   // ✏️ Put the song file in /private/media (e.g. our-song.mp3). Use a song you own a copy of.
   song: {
     src: "our-song.mp3",
-    title: "Tum Se Hi",
-    artist: "Mohit Chauhan · Jab We Met",
+    title: "Tum Ho",
+    artist: "Mohit Chauhan · Rockstar",
     /** start the song from this second (skip a long intro) */
     startAt: 0,
   },
