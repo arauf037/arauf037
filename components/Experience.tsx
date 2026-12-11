@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ArrowRight, ChevronLeft, Clapperboard, Images, LayoutGrid, MailOpen, MessageCircleHeart, Milestone, MoonStar, RotateCcw, Sparkles, X } from "lucide-react";
 import Welcome from "./Welcome";
+import Ambient from "./ui/Ambient";
 import JourneyPage from "./sections/Journey";
 import Letter from "./sections/Letter";
 import Messages from "./sections/Messages";
@@ -112,6 +113,9 @@ export default function Experience() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>{!opened && <Welcome key="welcome" onOpen={open} />}</AnimatePresence>
+
+      {/* petals, gold dust, fireflies and tap hearts: above the screens, below the lightbox and film */}
+      <div className="pointer-events-none fixed inset-0 z-[45]"><Ambient dark={!opened || dark} /></div>
 
       {opened && (
         <main className="fixed inset-0 overflow-hidden bg-burgundy">
