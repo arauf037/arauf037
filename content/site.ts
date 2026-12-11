@@ -23,8 +23,9 @@ export const site = {
     text: "A little world I made just for you. Some memories, a few words, and a prayer for the years ahead.",
     cta: "Open your surprise",
     photo: {
-      src: "hero.jpg",
-      alt: "The two of us together",
+      src: "early-02-dressed-up-glance.jpg",
+      alt: "The two of us, dressed up",
+      pos: "center 30%",
       ratio: "4/5",
     } satisfies PhotoItem,
   },

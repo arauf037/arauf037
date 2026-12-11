@@ -23,16 +23,23 @@ export const film = {
   },
 
   /** seconds each photo stays on screen */
-  secondsPerPhoto: 4.5,
+  secondsPerPhoto: 5,
 
-  /**
-   * ✏️ The photos, in order. By default: the hero photo, every timeline photo, then the family gallery.
-   * Replace with your own list for full control, e.g.
-   *   photos: [{ src: "film-01.jpg", alt: "", caption: "Our wedding day" }, …]
-   */
+  /** The photos, in the order they happened. */
   photos: [
+    ...timeline.slice(0, 1).flatMap((t) => t.photos),
+    ...gallery.slice(0, 2),
     site.hero.photo,
-    ...timeline.flatMap((t) => t.photos.map((p) => ({ ...p, caption: p.caption ?? t.title }))),
-    ...gallery,
+    ...gallery.slice(2, 7),
+    ...timeline[1].photos,
+    ...timeline[2].photos,
+    gallery[7],
+    ...timeline[3].photos,
+    ...gallery.slice(8, 11),
+    { src: "kids-06-window-smile.jpg", alt: "Smiling by the window", caption: "Our girls", pos: "center 30%" },
+    ...timeline[4].photos,
+    ...gallery.slice(11, 13),
+    ...timeline[5].photos,
+    ...gallery.slice(13),
   ] as PhotoItem[],
 };

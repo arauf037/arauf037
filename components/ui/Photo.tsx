@@ -54,6 +54,7 @@ export default function Photo({ photo, className = "", fill, fit = "cover", prio
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           draggable={false}
+          style={photo.pos && fit !== "contain" ? { objectPosition: photo.pos } : undefined}
           onLoad={() => setState("ok")}
           onError={() => setState("missing")}
           className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} transition-opacity duration-700 ${state === "ok" ? "opacity-100" : "opacity-0"}`}

@@ -6,4 +6,6 @@ export type PhotoItem = {
   alt: string;
   caption?: string;
   ratio?: Ratio;
+  /** CSS object-position for cropping, e.g. "center 30%" (keeps faces in frame) */
+  pos?: string;
 };

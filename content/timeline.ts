@@ -14,7 +14,7 @@ export type TimelineEntry = {
   layout: "wide" | "pair" | "portrait" | "quote";
 };
 
-// Gentle defaults written from what we know; change any line to a real detail whenever you like.
+// Written around the real photos. Change any line whenever you like.
 export const timeline: TimelineEntry[] = [
   {
     id: "begin",
@@ -23,35 +23,56 @@ export const timeline: TimelineEntry[] = [
     text: "Two families, one nikah, and two people who barely knew each other yet. I had no idea that day I was meeting my whole life.",
     urdu: "اُس دن ہم نے ایک دوسرے کا ہاتھ تھاما تھا، اور آج تک نہیں چھوڑا۔",
     layout: "wide",
-    photos: [{ src: "timeline-01.jpg", alt: "Where it all began", ratio: "4/3" }],
+    photos: [{ src: "wedding-01-walima-stage.jpg", alt: "The two of us on the stage at our walima", caption: "Our walima", ratio: "16/10" }],
   },
   {
     id: "knowing",
-    date: "2019 · the first year",
+    date: "2019 · the first trips",
     title: "Getting to know you",
-    text: "How you like your chai, what makes you laugh, what makes you go quiet. I fell for you slowly, one ordinary day at a time.",
+    text: "Cold mountains, silly selfies, long drives. How you like your chai, what makes you laugh, what makes you go quiet. I fell for you slowly, one trip and one ordinary day at a time.",
     layout: "pair",
     photos: [
-      { src: "timeline-02a.jpg", alt: "The early days", ratio: "3/4" },
-      { src: "timeline-02b.jpg", alt: "The early days", ratio: "4/5" },
+      { src: "early-03-snow-slope.jpg", alt: "A selfie of us on a snowy slope", caption: "Our first snow together", ratio: "3/4" },
+      { src: "early-04-abaya-gold-trim.jpg", alt: "A selfie of us, dressed up for an evening out", caption: "Getting to know you", ratio: "3/4" },
     ],
   },
   {
-    id: "family",
-    date: "Then · came the kids",
-    title: "Our little family",
-    text: "Our home got louder, messier, and so much happier. Watching you become a mother is something I'll never stop being grateful for.",
+    id: "ayesha",
+    date: "Then · came Ayesha",
+    title: "The day you became a mother",
+    text: "I held her, but I kept looking at you. Tired, happy, and somehow already knowing exactly what to do.",
     urdu: "تمہیں ماں بنتے دیکھنا، میری زندگی کا سب سے خوبصورت منظر ہے۔",
     layout: "portrait",
-    photos: [{ src: "timeline-03.jpg", alt: "Our little family", ratio: "3/4" }],
+    photos: [{ src: "kids-07-newborn-family.jpg", alt: "The two of us with newborn Ayesha", caption: "Welcome, Ayesha", ratio: "3/4", pos: "center 40%" }],
   },
   {
-    id: "growing",
-    date: "Always · through everything",
-    title: "Growing together",
-    text: "Not every day was easy. We argued, we got tired, we got through it. And every time, we came out of it a little closer.",
+    id: "family",
+    date: "And then · Anaya & Abdullah",
+    title: "Our little family",
+    text: "Ayesha, Anaya, Abdullah. Our home got louder, messier, and so much happier. None of it would work without you holding it all together.",
+    urdu: "یہ گھر تمہاری وجہ سے گھر ہے۔",
+    layout: "pair",
+    photos: [
+      { src: "kids-03-ayesha-birthday-standing.jpg", alt: "Our family at Ayesha's birthday", caption: "Ayesha's birthday", ratio: "3/4" },
+      { src: "kids-09-abdullah-portrait.jpg", alt: "Abdullah looking over his shoulder", caption: "Our Abdullah", ratio: "3/4", pos: "center 30%" },
+    ],
+  },
+  {
+    id: "umrah",
+    date: "2023 · Umrah",
+    title: "Together, in front of Him",
+    text: "Of all the places we have been together, this is the one I hold closest. Standing there with you and the kids, asking for the same things.",
+    urdu: "اللہ نے ہمیں اپنے گھر ساتھ بلایا، یہ سب سے بڑی نعمت تھی۔",
     layout: "wide",
-    photos: [{ src: "timeline-04.jpg", alt: "Growing together", ratio: "16/10" }],
+    photos: [{ src: "umrah-2023-01-flight-ihram.jpg", alt: "The two of us in ihram on the flight for Umrah, with the kids", caption: "On our way to Umrah", ratio: "4/3" }],
+  },
+  {
+    id: "still",
+    date: "Lately · Kashmir",
+    title: "Eight years in, still like this",
+    text: "Not every day was easy. We got tired, we argued, we got through it. And eight years later, I still look at you the way I do in this photo.",
+    layout: "portrait",
+    photos: [{ src: "recent-02-kashmir-face-to-face.jpg", alt: "The two of us facing each other by the river in Kashmir", caption: "Kashmir", ratio: "3/4", pos: "center 30%" }],
   },
   {
     id: "ordinary",

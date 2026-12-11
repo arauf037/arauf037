@@ -16,7 +16,7 @@ function Media({ e, first }: { e: TimelineEntry; first: boolean }) {
       );
     case "portrait":
       return (
-        <div className="relative mx-auto mt-6 w-[72%]">
+        <div className="relative mx-auto mt-6 w-[64%]">
           <Photo photo={a} className="print rotate-[1deg] rounded-xl" />
           <Sprig className="absolute -left-6 -bottom-5 size-12" color="#C9A274" />
         </div>
@@ -46,7 +46,7 @@ export default function JourneyPage({ index }: { index: number }) {
             <h2 className="display mt-2 text-[2.1rem] leading-tight text-burgundy">Little moments, <em className="text-plum">big memories</em></h2>
           )}
         </Reveal>
-        <Reveal delay={0.1} className={index === 0 ? "mt-8" : "mt-5"}>
+        <Reveal delay={0.1} className="mt-5">
           <p className={`flex items-baseline gap-2.5 ${quote ? "justify-center" : ""}`}>
             <span className="display text-[3rem] leading-none text-goldink">{year}</span>
             {rest.length > 0 && <span className="text-[11px] uppercase tracking-[0.2em] text-plum">{rest.join(" · ")}</span>}
