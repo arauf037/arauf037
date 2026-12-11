@@ -21,7 +21,7 @@ export const site = {
     eyebrow: "EIGHT YEARS OF US",
     heading: "Happy Anniversary",
     text: "A little world I made just for you. Some memories, a few words, and a prayer for the years ahead.",
-    cta: "Open your surprise",
+    cta: "Cut the ribbon",
     photo: {
       src: "early-02-dressed-up-glance.jpg",
       alt: "The two of us, dressed up",

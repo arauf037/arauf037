@@ -1,6 +1,8 @@
 "use client";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Scissors } from "lucide-react";
+import Ribbon from "@/components/fx/Ribbon";
 import Photo from "@/components/ui/Photo";
 import { GoldLattice, Moon, RingsIcon, Sprig, StarField } from "@/components/ui/Ornaments";
 import { site } from "@/content/site";
@@ -16,6 +18,15 @@ const STARS = [
 export default function Welcome({ onOpen }: { onOpen: () => void }) {
   const h = site.hero;
   const t = together(site.weddingDate, site.anniversaryDate);
+  const reduce = useReducedMotion();
+  const [cut, setCut] = useState(false);
+  const snip = () => {
+    if (cut) return;
+    if (reduce) return onOpen();
+    setCut(true);
+    setTimeout(() => { try { navigator.vibrate?.(18); } catch {} }, 600);
+    setTimeout(onOpen, 1650);
+  };
   return (
     <motion.section
       aria-label="Welcome"
@@ -57,6 +68,7 @@ export default function Welcome({ onOpen }: { onOpen: () => void }) {
               <Moon className="size-full" />
             </motion.div>
           </div>
+          <Ribbon cut={cut} onCut={snip} className="-inset-x-5 top-[68%]" />
         </motion.div>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}>
@@ -70,10 +82,10 @@ export default function Welcome({ onOpen }: { onOpen: () => void }) {
 
         <motion.div className="safe-bottom w-full pt-5 pb-2"
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.2, ease }}>
-          <motion.button type="button" onClick={onOpen} whileTap={{ scale: 0.97 }}
+          <motion.button type="button" onClick={snip} whileTap={{ scale: 0.97 }} animate={{ opacity: cut ? 0 : 1 }}
             className="foil group mx-auto flex min-h-[52px] items-center gap-3 rounded-full px-8 text-[15px] font-semibold tracking-wide text-burgundy shadow-[0_16px_32px_-14px_rgb(20_6_14/.85),inset_0_1px_0_rgb(255_255_255/.6),inset_0_0_0_1px_rgb(255_245_240/.35)]">
+            <Scissors aria-hidden className="size-4 transition-transform group-hover:-rotate-12" strokeWidth={1.8} />
             {h.cta}
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
           </motion.button>
         </motion.div>
       </div>
