@@ -13,3 +13,5 @@ private/film/
 # The song and photos are deployed straight to Vercel, never pushed to GitHub.
 private/media/*
 !private/media/.gitkeep
+private/photos/*
+!private/photos/.gitkeep
