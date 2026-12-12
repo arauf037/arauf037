@@ -68,7 +68,7 @@ export default function Welcome({ onOpen }: { onOpen: () => void }) {
               <Moon className="size-full" />
             </motion.div>
           </div>
-          <Ribbon cut={cut} onCut={snip} className="-inset-x-5 top-[68%]" />
+          <Ribbon cut={cut} onCut={snip} className="-inset-x-5 top-[70%]" />
         </motion.div>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}>
