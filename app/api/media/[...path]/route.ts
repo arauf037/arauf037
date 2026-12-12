@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
 const ROOTS = [path.join(process.cwd(), "private", "photos"), path.join(process.cwd(), "private", "media")];
 const TYPES: Record<string, string> = {
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif",
-  ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".mp4": "video/mp4",
+  ".json": "application/json", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".mp4": "video/mp4",
 };
 const HEAD = { "Cache-Control": "private, max-age=86400", "X-Robots-Tag": "noindex", "Accept-Ranges": "bytes" };
 
