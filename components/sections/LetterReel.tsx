@@ -10,7 +10,7 @@ import { useBackToClose } from "@/lib/useBackToClose";
 /**
  * The letter as a reel: your Kashmir footage in a December-night grade, warm bokeh and light leaks drifting over it,
  * and the letter appearing phrase by phrase, each word lighting up as your voice says it. Then it melts into the paper letter.
- * With no voice recording yet, it runs at a calm reading pace over the song.
+ * With no voice recording yet, it runs at a calm reading pace. Under it all, a very soft music bed (letter-music.mp3).
  */
 
 export type ReelHandle = { start: (hasVoice: boolean) => void };
@@ -21,15 +21,31 @@ const WORDS = LINES.flatMap((line, li) => splitWords(line).map((w, k, a) => ({ w
 const letters = (w: string) => [...w.replace(/[^\p{L}\p{N}]/gu, "")].length;
 const breaks = (x: (typeof WORDS)[number]) => x.last || /[۔.!?؟،,:]$/.test(x.w);
 
-// phrases: end at commas, full stops and line ends; long ones are split into screen-sized pieces
+// one screen per sentence (so a thought is never cut in half); only a very long sentence is split, at its middle comma
+const SENT_END = /[۔.!?؟]$/;
 const PHRASES: number[][] = (() => {
-  const out: number[][] = []; let cur: number[] = [];
+  const sentences: number[][] = []; let cur: number[] = [];
+  const sigLead = LINES.length - 2;   // "ہمیشہ تمہارا،" stays with the name below it
   WORDS.forEach((x, i) => {
     cur.push(i);
-    const long = cur.length >= 7 && !WORDS[i + 1]?.w.match(/^[،۔!]/);
-    if (breaks(x) || long) { out.push(cur); cur = []; }
+    const end = (x.last && x.li !== sigLead) || SENT_END.test(x.w.replace(/[^\p{L}\p{N}\p{P}]/gu, ""));
+    if (end) {
+      // a line that is only an emoji (❤️) joins the sentence before it
+      if (sentences.length && !cur.some((wi) => letters(WORDS[wi].w))) sentences[sentences.length - 1].push(...cur);
+      else sentences.push(cur);
+      cur = [];
+    }
   });
-  if (cur.length) out.push(cur);
+  if (cur.length) sentences.push(cur);
+  const out: number[][] = [];
+  const split = (s: number[]) => {
+    if (s.length <= 18) { out.push(s); return; }
+    const commas = s.map((wi, k) => (/[،,]$/.test(WORDS[wi].w) ? k : -1)).filter((k) => k > 3 && k < s.length - 4);
+    const mid = s.length / 2;
+    const at = commas.length ? commas.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)) : Math.floor(mid) - 1;
+    split(s.slice(0, at + 1)); split(s.slice(at + 1));
+  };
+  sentences.forEach(split);
   return out;
 })();
 const PHRASE_OF = PHRASES.reduce<number[]>((acc, p, pi) => { p.forEach((i) => (acc[i] = pi)); return acc; }, []);
@@ -68,10 +84,11 @@ const LetterReel = forwardRef<ReelHandle, { active: boolean; voice: Voice; onEnd
       usingVoice.current = hasVoice; t0.current = performance.now();
       const v = video.current;
       if (v) { v.currentTime = 0; v.play().catch(() => {}); }
-      if (!hasVoice) {
-        const a = new Audio(mediaUrl("our-song.mp3"));
-        a.volume = 0.45; a.play().catch(() => {}); song.current = a;
-      }
+      // soft background music: barely there under your voice, a little more present without it
+      const a = new Audio(mediaUrl("letter-music.mp3"));
+      a.loop = true; a.volume = 0; a.play().catch(() => {}); song.current = a;
+      const target = hasVoice ? 0.14 : 0.4;
+      const rise = setInterval(() => { a.volume = Math.min(target, a.volume + target / 25); if (a.volume >= target) clearInterval(rise); }, 80);
     },
   }), []);
 
@@ -127,7 +144,7 @@ const LetterReel = forwardRef<ReelHandle, { active: boolean; voice: Voice; onEnd
       <div lang="ur" dir="rtl" className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-7 text-center">
         <AnimatePresence mode="wait">
           {phrase >= 0 && (
-            <motion.p key={phrase} className="urdu reel-text mx-auto max-w-md text-[2.15rem] leading-[2.15] text-balance"
+            <motion.p key={phrase} className={`urdu reel-text mx-auto max-w-md text-balance ${PHRASES[phrase].length <= 6 ? "text-[2.15rem] leading-[2.1]" : PHRASES[phrase].length <= 12 ? "text-[1.75rem] leading-[2.05]" : "text-[1.45rem] leading-[2.1]"}`}
               initial={{ opacity: 0, y: 18, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -16, filter: "blur(6px)" }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
               {PHRASES[phrase].map((wi, k) => (
