@@ -10,7 +10,8 @@
     "photos": "node scripts/optimize-photos.mjs",
     "icons": "node scripts/make-icons.mjs",
     "film": "node --disable-warning=ExperimentalWarning scripts/make-film.mjs",
-    "voice": "node --disable-warning=ExperimentalWarning scripts/voice-letter.mjs"
+    "voice": "node --disable-warning=ExperimentalWarning scripts/voice-letter.mjs",
+    "reel-bg": "node scripts/make-reel-bg.mjs"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.1",

@@ -8,6 +8,7 @@ import { letter } from "@/content/letter";
 import { usePendingStep } from "@/lib/steps";
 import { mediaUrl } from "@/components/ui/Photo";
 import { letterLines, splitWords, type VoiceTimings } from "@/lib/letterWords";
+import LetterReel, { type ReelHandle } from "./LetterReel";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,6 +22,7 @@ const lineOf = (text: string | undefined) => (text ? LINES.indexOf(text) : -1);
  * and the word being spoken glows. Tap any word to hear it from there. Silent if no recording has been added.
  */
 function useVoice() {
+  const follow = useRef(true);   // off while the reel is showing
   const audio = useRef<HTMLAudioElement | null>(null);
   const times = useRef<VoiceTimings | null>(null);
   const [word, setWord] = useState(-1);
@@ -71,7 +73,7 @@ function useVoice() {
 
   // keep the spoken line in view, unless she's scrolling herself
   useEffect(() => {
-    if (!playing || word < 0 || Date.now() - lastTouch.current < 2500) return;
+    if (!playing || word < 0 || !follow.current || Date.now() - lastTouch.current < 2500) return;
     const el = document.querySelector<HTMLElement>(`[data-w="${word}"]`);
     if (!el) return;
     const r = el.getBoundingClientRect(), h = window.innerHeight;
@@ -84,7 +86,7 @@ function useVoice() {
   }, []);
   const stop = useCallback(() => { audio.current?.pause(); setWord(-1); }, []);
   const seekTo = useCallback((i: number) => { const w = times.current?.words[i]; if (w) play(Math.max(0, w[0] - 0.05)); }, [play]);
-  return { word, active: playing || word >= 0, play, stop, seekTo };
+  return { word, active: playing || word >= 0, play, stop, seekTo, audio, times, follow };
 }
 
 /** One line of the letter, word by word, so the spoken word can glow. */
@@ -104,11 +106,23 @@ function Words({ line, voice }: { line: number; voice: ReturnType<typeof useVoic
 export default function Letter() {
   const [open, setOpen] = useState(false);
   const voice = useVoice();
-  const openLetter = () => { setOpen(true); voice.play(0); };
+  const reel = useRef<ReelHandle>(null);
+  const [reeling, setReeling] = useState(false);
+  // opening is her tap: start the video and your voice right here, inside the tap, so the phone allows sound
+  const openLetter = () => {
+    setOpen(true); setReeling(true); voice.follow.current = false;
+    reel.current?.start(!!voice.audio.current);
+    voice.play(0);
+  };
+  const endReel = (skipped: boolean) => {
+    setReeling(false); voice.follow.current = true;
+    if (skipped) voice.stop();
+  };
   const fold = () => { voice.stop(); setOpen(false); };
   usePendingStep(open ? null : { label: "Open the letter", run: openLetter });
   return (
     <section id="letter" aria-labelledby="letter-title" className="velvet relative min-h-full overflow-hidden pt-20 pb-28">
+      <LetterReel ref={reel} active={reeling} voice={voice} onEnd={endReel} />
       <div aria-hidden className="sheen absolute inset-0" />
       <GoldLattice opacity={0.075} fade="linear-gradient(#000, rgb(0 0 0 / .4) 40%, transparent 75%)" />
       <div className="shell relative">

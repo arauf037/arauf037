@@ -208,3 +208,19 @@
 .voice-now { opacity: 1; color: #6B3A10; background: linear-gradient(180deg, transparent 18%, rgb(233 200 147 / .55) 18%, rgb(217 182 140 / .7) 88%, transparent 88%);
   text-shadow: 0 0 14px rgb(233 200 147 / .9); padding-inline: 2px; margin-inline: -2px; }
 @media (prefers-reduced-motion: reduce) { .voice-w { transition: none; } }
+
+/* ── letter reel ── */
+.reel-shade { background: linear-gradient(180deg, rgb(14 5 14 / .55) 0%, rgb(14 5 14 / .18) 30%, rgb(14 5 14 / .38) 50%, rgb(14 5 14 / .18) 70%, rgb(14 5 14 / .7) 100%); }
+.reel-leak { mix-blend-mode: screen; opacity: .5; background:
+  radial-gradient(40% 30% at 15% 20%, rgb(255 170 90 / .35), transparent 70%),
+  radial-gradient(35% 28% at 85% 75%, rgb(255 120 160 / .28), transparent 70%);
+  animation: reel-leak 16s ease-in-out infinite alternate; }
+@keyframes reel-leak { 0% { transform: translate3d(-6%, -4%, 0) scale(1); opacity: .35; } 50% { opacity: .6; } 100% { transform: translate3d(8%, 6%, 0) scale(1.15); opacity: .4; } }
+.reel-bokeh { position: absolute; border-radius: 999px; mix-blend-mode: screen; filter: blur(1.5px); will-change: transform, opacity;
+  animation-name: reel-bokeh; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes reel-bokeh { 0% { transform: translate3d(0, 0, 0) scale(.85); opacity: .35; } 50% { opacity: 1; } 100% { transform: translate3d(14px, -60px, 0) scale(1.1); opacity: .45; } }
+.reel-text { color: #FFF5F0; text-shadow: 0 2px 18px rgb(14 5 14 / .85), 0 0 2px rgb(14 5 14 / .6); }
+.reel-w { opacity: .28; transition: opacity .35s ease, color .35s ease, text-shadow .35s ease; }
+.reel-w.is-said { opacity: 1; }
+.reel-w.is-now { opacity: 1; color: #FFE2A8; text-shadow: 0 0 14px rgb(255 205 130 / .95), 0 0 34px rgb(255 170 90 / .6), 0 2px 18px rgb(14 5 14 / .8); }
+@media (prefers-reduced-motion: reduce) { .reel-leak, .reel-bokeh { animation: none; } }
